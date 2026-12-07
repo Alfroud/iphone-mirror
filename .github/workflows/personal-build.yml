@@ -1,0 +1,21 @@
+name: Personal Windows build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build personal application
+        shell: pwsh
+        run: ./scripts/Build-Personal.ps1
+      - name: Verify input policy
+        shell: pwsh
+        run: ./scripts/Test-Personal.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mirror-v1-candidate-windows-x64
+          path: outputs/Mirror-v1/
+          retention-days: 7

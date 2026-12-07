@@ -28,6 +28,7 @@ internal static partial class Program
     {
         try
         {
+            if (args is ["--personal-build-policy"]) return RunPersonalBuildPolicyTests();
             if (args is ["--windows-hotkey-capture", var hotkeyCaptureOutput]) return RunWindowsHotkeyCaptureTests(hotkeyCaptureOutput);
             if (args is ["--workspace-fullscreen"]) return RunWorkspaceFullScreenTests();
             if (args is ["--main-preview-composition"]) return RunMainPreviewCompositionTests();

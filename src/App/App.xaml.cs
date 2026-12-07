@@ -177,7 +177,12 @@ public partial class App : Application
         }
         var startProjection = false;
         if (MainWindow is MainWindow setupWindow && !LaunchOptions.Enabled && new FirstRunSetupStore().Load().ShouldOpen)
+        {
+            // Preparation dialogs use MainWindow as their owner. WPF requires
+            // the owner to have been shown before a child can be attached.
+            setupWindow.Show();
             startProjection = setupWindow.ShowFirstRunSetup();
+        }
         if (MainWindow is MainWindow { IsTrayMode: true } trayWindow)
             trayWindow.StartInTray();
         else
@@ -210,6 +215,9 @@ public partial class App : Application
     internal async Task<ReleaseInfo?> CheckForUpdatesAsync(bool manual,
         CancellationToken cancellationToken = default)
     {
+        // Personal builds are delivered through Alfred's private repository.
+        // Never replace the customized app with an upstream release.
+        if (PersonalBuildPolicy.IsPersonalBuild) return null;
         var settings = UpdateSettings.Clone();
         if (manual && !settings.NotifyStableReleases &&
             !settings.NotifyPrereleaseReleases)

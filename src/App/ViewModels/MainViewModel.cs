@@ -352,7 +352,7 @@ internal sealed partial class MainViewModel : INotifyPropertyChanged
     public string BluetoothControlStatus => LocalizationService.RefreshText(_bluetoothControlStatus);
     public bool IsBluetoothControlEnabled => _bluetoothControlEnabled;
     internal string? BluetoothControlTargetUdid => _bluetoothControlDeviceUdid;
-    public bool BluetoothControlIsInputEnabled => _bluetoothControlEnabled &&
+    public bool BluetoothControlIsInputEnabled => PersonalBuildPolicy.BluetoothInputEnabled && _bluetoothControlEnabled &&
         _bluetoothControlConnected && _bluetoothControlInputEnabled &&
         // This property is read from the process-wide keyboard hook as well
         // as the WPF dispatcher. Do not query WinRT GATT objects from that
@@ -597,7 +597,7 @@ internal sealed partial class MainViewModel : INotifyPropertyChanged
         SelectedApplicationDisplayMode == ApplicationDisplayMode.Tray;
 
     private bool CanEnableBluetoothControlFor(string? deviceUdid) =>
-        !_bluetoothControlEnabled && !_bluetoothControlStarting &&
+        PersonalBuildPolicy.BluetoothInputEnabled && !_bluetoothControlEnabled && !_bluetoothControlStarting &&
         !_bluetoothControlStopping && !IsBusy && !IsDeviceControlBusy(deviceUdid) &&
         !string.IsNullOrWhiteSpace(deviceUdid) &&
         _sessions.TryGet(deviceUdid, out var session) && IsSessionPresentable(session);
@@ -1959,6 +1959,11 @@ internal sealed partial class MainViewModel : INotifyPropertyChanged
         bool preserveExistingBinding = false, bool fromReverseControl = false,
         bool configurationOnly = false, CancellationToken cancellationToken = default)
     {
+        if (!PersonalBuildPolicy.BluetoothInputEnabled)
+        {
+            await RefuseBluetoothControlAsync(targetDeviceUdid);
+            return;
+        }
         using var startupCancellation = CancellationTokenSource.CreateLinkedTokenSource(
             cancellationToken, _shutdownCancellation.Token);
         var startupToken = startupCancellation.Token;
@@ -2632,7 +2637,23 @@ internal sealed partial class MainViewModel : INotifyPropertyChanged
     // windows use the target-specific toggle methods below so their context
     // menus can both enable and disable control from the tray.
     internal Task StartBluetoothControlAsync(string? targetDeviceUdid = null) =>
-        EnableBluetoothControlAsync(targetDeviceUdid);
+        PersonalBuildPolicy.BluetoothInputEnabled
+            ? EnableBluetoothControlAsync(targetDeviceUdid)
+            : RefuseBluetoothControlAsync(targetDeviceUdid);
+
+    private Task RefuseBluetoothControlAsync(string? targetDeviceUdid)
+    {
+        _bluetoothControlStartSucceeded = false;
+        _bluetoothControlStatus = PersonalBuildPolicy.BluetoothInputDisabledMessage;
+        OnPropertyChanged(nameof(BluetoothControlStatus));
+        var target = targetDeviceUdid ?? SelectedDevice?.Udid;
+        var deviceName = Devices.FirstOrDefault(device =>
+            DeviceViewModel.UdidEquals(device.Udid, target))?.Name ?? "iPhone";
+        ControlStatus.Failed(ControlStatusMode.Bluetooth, deviceName,
+            PersonalBuildPolicy.BluetoothInputDisabledMessage, PersonalBuildPolicy.BluetoothInputDisabledMessage);
+        AddUiLog(PersonalBuildPolicy.BluetoothInputDisabledMessage);
+        return Task.CompletedTask;
+    }
 
     internal Task CancelReverseControlAsync(ControlStatusMode mode, string? targetDeviceUdid = null) => mode switch
     {

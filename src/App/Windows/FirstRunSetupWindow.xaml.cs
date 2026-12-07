@@ -308,7 +308,7 @@ public partial class FirstRunSetupWindow : IPhoneMirror.UI.Controls.RoundedWindo
             if (_state.Step == SetupStep.MirrorConnection) _state.GlobalOutcomes[SetupStep.Usage] = SetupOutcome.Verified;
             if (_state.Step == SetupStep.ControlIntroduction)
             {
-                _state.WirelessEnabled ??= true; _state.BluetoothEnabled ??= true; _state.UsbControlEnabled ??= true;
+                _state.WirelessEnabled ??= true; _state.BluetoothEnabled = false; _state.UsbControlEnabled ??= true;
             }
             if (_state.IsChoiceStep || _state.Step is SetupStep.Connection or SetupStep.Devices || IsToolStep(_state.Step) && _verified)
                 _state.Record(SetupOutcome.Verified);

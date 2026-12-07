@@ -671,8 +671,8 @@
     <system:String x:Key="BackImageSettings">Back</system:String>
     <system:String x:Key="Save">Save</system:String>
     <system:String x:Key="VideoPipelineAppliedFormat">Video pipeline applied: {0}</system:String>
-    <system:String x:Key="WindowTitleConnectivity">iPhoneMirror - iPhone/iPad Mirroring</system:String>
-    <system:String x:Key="AppSubtitleConnectivity">Low-latency USB and wireless AirPlay mirroring for Windows</system:String>
+    <system:String x:Key="WindowTitleConnectivity">Mirror · Your iPhone on Windows</system:String>
+    <system:String x:Key="AppSubtitleConnectivity">Your iPhone, on your desktop. USB control · Wireless AirPlay · Audio and recording</system:String>
     <system:String x:Key="WirelessReceiverTitle">Wireless AirPlay</system:String>
     <system:String x:Key="WirelessReceiverNameLabel">Receiver name</system:String>
     <system:String x:Key="WirelessRaopPortLabel">RAOP port</system:String>
@@ -1514,7 +1514,7 @@ Mirror once to save the device.</system:String>
     <system:String x:Key="SetupControlHintBluetooth" xml:space="preserve">Independent of mirroring.
 Requires Bluetooth and AssistiveTouch.
 Pair, select and save.</system:String>
-    <system:String x:Key="SetupControlRecommend">Start with wired binding, then add wireless or Bluetooth as needed.</system:String>
+    <system:String x:Key="SetupControlRecommend">Start with USB control. AirPlay remains available for wireless viewing. Notifications appear inside the mirror.</system:String>
     <system:String x:Key="SetupInstallConsent">USB support needs preparation. Install will check device support, then connection components. Windows may ask for administrator permission.</system:String>
     <system:String x:Key="SetupSkipHintWireless">You can still mirror with a cable. Return to this assistant in Settings to add wireless mirroring later.</system:String>
     <system:String x:Key="SetupSkipHintWirelessControl">Wired control works on its own. Return to Settings when you want wireless control.</system:String>
@@ -1574,8 +1574,8 @@ Pair, select and save.</system:String>
     <system:String x:Key="SetupHintPreferences">Pick a familiar language. The wizard updates immediately.</system:String>
     <system:String x:Key="SetupTitleUsage">How will you use it?</system:String>
     <system:String x:Key="SetupHintUsage">Choose the experience that suits you.</system:String>
-    <system:String x:Key="SetupTitleControlIntroduction">Three ways to control</system:String>
-    <system:String x:Key="SetupHintControlIntroduction">Save your device bindings first. Wireless and Bluetooth are optional.</system:String>
+    <system:String x:Key="SetupTitleControlIntroduction">Control your iPhone</system:String>
+    <system:String x:Key="SetupHintControlIntroduction">Set up USB first. Wireless control is optional and depends on your device.</system:String>
     <system:String x:Key="SetupTitleConnection">Connect your iPhone or iPad</system:String>
     <system:String x:Key="SetupHintConnection">Connect by USB. The list updates as you connect or disconnect devices.</system:String>
     <system:String x:Key="SetupTitleDevices">Devices found</system:String>
@@ -1725,7 +1725,7 @@ Pair, select and save.</system:String>
     <system:String x:Key="SetupCheckWaiting">Waiting</system:String>
     <system:String x:Key="SetupToolsDriverHint">Install or repair Apple support and USB drivers.</system:String>
     <system:String x:Key="SetupToolsBindingHint">Manage USB, AirPlay and Bluetooth identities in a dedicated window.</system:String>
-    <system:String x:Key="SetupToolsCombinedBindingHint">Manage USB, AirPlay and Bluetooth bindings together. Wireless and Bluetooth can be added later.</system:String>
+    <system:String x:Key="SetupToolsCombinedBindingHint">Prepare USB control and optional wireless viewing. Keep your iPhone unlocked during setup.</system:String>
     <system:String x:Key="SetupToolsOpen" xml:space="preserve">Open window  ↗</system:String>
     <system:String x:Key="SetupToolsOpenDriver" xml:space="preserve">Open Driver Manager  ↗</system:String>
     <system:String x:Key="SetupToolsReturnHint">Complete the task in its window. Closing it checks the result; you can also continue later.</system:String>

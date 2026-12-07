@@ -9,6 +9,9 @@
 *.suo
 
 # Dependency/build caches and generated binaries
+.cache/
+.personal/
+*.zip
 .nuget/
 .dotnet/
 packages/

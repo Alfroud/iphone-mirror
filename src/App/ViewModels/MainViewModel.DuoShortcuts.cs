@@ -10,7 +10,8 @@ internal sealed partial class MainViewModel
     private DeviceControlSession? _duoShortcutsOwner;
 
     private bool DuoWiredShortcutRouteIsReady(DeviceControlSession control) =>
-        !_disposed && !_bluetoothControlEnabled && !_bluetoothControlStarting && !_bluetoothControlStopping &&
+        PersonalBuildPolicy.BluetoothInputEnabled && !_disposed && !_bluetoothControlEnabled &&
+        !_bluetoothControlStarting && !_bluetoothControlStopping &&
         control is { WiredEnabled: true, WiredConnected: true, Stopping: false, WiredBridge.IsReady: true };
 
     private async Task PrewarmDuoWiredShortcutsAsync(DeviceViewModel device, DeviceControlSession control)

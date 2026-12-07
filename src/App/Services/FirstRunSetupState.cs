@@ -28,14 +28,14 @@ internal sealed class FirstRunSetupState
 {
     public int Version { get; set; } = 1;
     public SetupDisposition Disposition { get; set; }
-    public SetupUsage Usage { get; set; } = SetupUsage.WirelessOnly;
+    public SetupUsage Usage { get; set; } = SetupUsage.MirrorAndControl;
     public SetupStep Step { get; set; }
     public int DeviceIndex { get; set; }
     public bool PreferencesApplied { get; set; }
     public ApplicationDisplayMode? ApplicationModeDraft { get; set; }
     // Null means a legacy checkpoint has not made an explicit feature choice.
     public bool? WirelessEnabled { get; set; }
-    public bool? BluetoothEnabled { get; set; }
+    public bool? BluetoothEnabled { get; set; } = false;
     public bool? UsbControlEnabled { get; set; }
     public bool PreserveKnownDevices { get; set; }
     public bool CustomizeDisplay { get; set; }
@@ -148,7 +148,7 @@ internal sealed class FirstRunSetupState
         Step = Step switch
         {
             SetupStep.Welcome => SetupStep.Preferences,
-            SetupStep.Preferences => SetupStep.FreeSoftwareNotice,
+            SetupStep.Preferences => SetupStep.Appearance,
             SetupStep.FreeSoftwareNotice => SetupStep.SupportAuthor,
             SetupStep.SupportAuthor => SetupStep.ApplicationMode,
             SetupStep.ApplicationMode => SetupStep.Appearance,
@@ -185,7 +185,7 @@ internal sealed class FirstRunSetupState
             SetupStep.FreeSoftwareNotice => SetupStep.Preferences,
             SetupStep.SupportAuthor => SetupStep.FreeSoftwareNotice,
             SetupStep.ApplicationMode => SetupStep.SupportAuthor,
-            SetupStep.Appearance => SetupStep.ApplicationMode,
+            SetupStep.Appearance => SetupStep.Preferences,
             SetupStep.Usage => SetupStep.Appearance,
             SetupStep.ControlIntroduction => SetupStep.Usage,
             SetupStep.WirelessIntroduction => SetupStep.ControlIntroduction,

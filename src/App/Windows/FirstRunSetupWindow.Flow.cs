@@ -96,7 +96,7 @@ public partial class FirstRunSetupWindow
     private void ControlIntroduction()
     {
         var row = CardRow();
-        foreach (var mode in new[] { "Usb", "Wireless", "Bluetooth" })
+        foreach (var mode in new[] { "Usb", "Wireless" })
         {
             var panel = new StackPanel();
             var icon = new System.Windows.Shapes.Path { Data = Symbol(mode == "Usb" ? "usb" : mode == "Wireless" ? "wireless" : "bluetooth"),

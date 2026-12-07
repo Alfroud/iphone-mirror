@@ -876,7 +876,7 @@
             <StackPanel x:Name="WorkspaceHeading" ToolTip="{DynamicResource AppSubtitleConnectivity}" VerticalAlignment="Center">
                 <Grid HorizontalAlignment="Left">
                     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                    <TextBlock x:Name="WorkspaceTitleText" Text="iPhoneMirror" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                    <TextBlock x:Name="WorkspaceTitleText" Text="Mirror" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
                                FontSize="{DynamicResource FontSize24}" FontWeight="SemiBold" VerticalAlignment="Center"/>
                     <Border x:Name="VersionBadge" Grid.Column="1" Margin="10,1,0,0" Padding="9,3" CornerRadius="12" HorizontalAlignment="Left"
                             ToolTip="{Binding DriverState}"
@@ -1289,7 +1289,7 @@
                                     <TextBlock Text="{DynamicResource WiredControlLabel}" Grid.Column="1" Margin="10,0,0,0" TextWrapping="Wrap"/>
                                 </Grid>
                             </Button>
-                            <Button x:Name="SidebarBluetoothControlButton" Click="OnStartBluetoothControlClick"
+                            <Button x:Name="SidebarBluetoothControlButton" Visibility="Collapsed" Click="OnStartBluetoothControlClick"
                                     IsEnabled="{Binding CanToggleBluetoothControl}"
                                     Style="{StaticResource MirroringActionButton}"
                                     ToolTip="{Binding BluetoothConnectionActionText}"
@@ -1470,7 +1470,7 @@
                                     <TextBlock Text="{DynamicResource WiredControlLabel}" Margin="6,0,0,0"/>
                                 </StackPanel>
                             </Button>
-                            <Button x:Name="BluetoothControlButton" Click="OnStartBluetoothControlClick"
+                            <Button x:Name="BluetoothControlButton" Visibility="Collapsed" Click="OnStartBluetoothControlClick"
                                     IsEnabled="{Binding CanToggleBluetoothControl}"
                                     Style="{StaticResource PreviewToolButton}"
                                     ToolTip="{Binding BluetoothConnectionActionText}"
@@ -2751,7 +2751,7 @@
                                             FontSize="{DynamicResource CaptionFontSize}"/>
                                     </StackPanel>
                                 </Border>
-                                <Border x:Name="MouseDirectionSettingsSection" Style="{StaticResource ControlSectionCard}">
+                                <Border x:Name="MouseDirectionSettingsSection" Visibility="Collapsed" Style="{StaticResource ControlSectionCard}">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource SettingsMouseDirection}" Style="{StaticResource ControlSectionTitle}"/>
                                         <TextBlock Text="{Binding SelectedName}" Style="{StaticResource DetailLabel}" Margin="0,6,0,0"/>
@@ -2829,7 +2829,7 @@
                                         </StackPanel>
                                     </StackPanel>
                                 </Border>
-                                <Border x:Name="BluetoothMouseSettingsSection" Style="{StaticResource ControlSectionCard}">
+                                <Border x:Name="BluetoothMouseSettingsSection" Visibility="Collapsed" Style="{StaticResource ControlSectionCard}">
                                     <StackPanel>
                                         <TextBlock Text="{DynamicResource SettingsBluetoothMouse}" Style="{StaticResource ControlSectionTitle}"/>
                                         <TextBlock Text="{Binding SelectedName}" Style="{StaticResource DetailLabel}" Margin="0,6,0,0"/>

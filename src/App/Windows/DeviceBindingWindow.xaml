@@ -162,10 +162,10 @@
                                 </StackPanel>
                             </Grid>
                         </Border>
-                        <Border Style="{StaticResource BindingSectionCard}">
+                        <Border Visibility="Collapsed" Style="{StaticResource BindingSectionCard}">
                             <Grid IsEnabled="{Binding CanInteract}">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="42"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                <Border Style="{StaticResource BindingRouteIcon}"><ui:SymbolIcon Symbol="Bluetooth20" FontSize="22" Foreground="{DynamicResource AccentBrush}"/></Border>
+                                <Border Visibility="Collapsed" Style="{StaticResource BindingRouteIcon}"><ui:SymbolIcon Symbol="Bluetooth20" FontSize="22" Foreground="{DynamicResource AccentBrush}"/></Border>
                                 <StackPanel Grid.Column="2">
                                     <DockPanel LastChildFill="True">
                                         <TextBlock DockPanel.Dock="Right" Text="{Binding BluetoothStatus}" Foreground="{DynamicResource MutedTextBrush}" FontSize="{DynamicResource SecondaryFontSize}" Margin="12,2,0,0" TextWrapping="Wrap"/>

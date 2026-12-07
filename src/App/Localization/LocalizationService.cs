@@ -15,8 +15,8 @@ internal static class LocalizationService
 
     private const string DictionaryPrefix = "Localization/Strings.";
     private const string AppFontFamilyKey = "AppFontFamily";
-    private const string DefaultFontFamily = "Segoe UI, Microsoft YaHei UI";
-    private const string JapaneseFontFamily = "Segoe UI, Yu Gothic UI";
+    private const string DefaultFontFamily = "/iPhoneMirror;component/Assets/Fonts/#Inter, Segoe UI, Microsoft YaHei UI";
+    private const string JapaneseFontFamily = "/iPhoneMirror;component/Assets/Fonts/#Inter, Segoe UI, Yu Gothic UI";
     private static string _selectedLanguage = SystemLanguage;
     private static CultureInfo _effectiveCulture = CultureInfo.GetCultureInfo(English);
     private static Func<string, bool>? _savePreference;

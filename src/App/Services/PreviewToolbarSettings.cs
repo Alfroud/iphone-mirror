@@ -6,9 +6,9 @@ namespace IPhoneMirror.App.Services;
 [JsonConverter(typeof(PreviewToolbarSettingsConverter))]
 internal sealed class PreviewToolbarSettings
 {
-    internal static readonly string[] DefaultItems = ["UsbControlButton", "WirelessControlButton", "BluetoothControlButton",
-        "QuickPreviewWindowButton", "QuickScreenshotButton", "QuickFullScreenButton"];
-    internal static readonly string[] AvailableItems = ["WirelessControlButton", "UsbControlButton", "BluetoothControlButton",
+    internal static readonly string[] DefaultItems = ["UsbControlButton", "WirelessControlButton",
+        "QuickMediaOutputButton", "QuickPreviewWindowButton", "QuickScreenshotButton", "QuickFullScreenButton"];
+    internal static readonly string[] AvailableItems = ["WirelessControlButton", "UsbControlButton",
         "QuickMediaOutputButton", "QuickImageSettingsButton", "QuickPreviewWindowButton", "QuickScreenshotButton",
         "QuickCopyScreenTextButton", "QuickSendPreviewFilesButton", "QuickFullScreenButton"];
     public List<string> Items { get; set; } = DefaultItems.ToList();

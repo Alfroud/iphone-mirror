@@ -34,16 +34,15 @@ internal sealed partial class MainViewModel
     public IReadOnlyList<MirroringControlModeOption> MirroringAutoControlModes { get; } =
     [
         new(ReverseControlMode.None, "MirroringAutoControlOff"),
-        new(ReverseControlMode.Bluetooth, "BluetoothControlLabel"),
         new(ReverseControlMode.Usb, "WiredControlLabel"),
         new(ReverseControlMode.Wireless, "WirelessControlLabel"),
     ];
 
     public MirroringControlModeOption SelectedMirroringAutoControlMode
     {
-        get => MirroringAutoControlModes.FirstOrDefault(option => option.Mode ==
-            (Application.Current as App)?.UpdateSettings.MirroringAutoControlMode)
-            ?? MirroringAutoControlModes[0];
+        get => MirroringAutoControlModes.First(option => option.Mode ==
+            PersonalBuildPolicy.NormalizeControlMode(
+                (Application.Current as App)?.UpdateSettings.MirroringAutoControlMode ?? ReverseControlMode.Usb));
         set
         {
             if (value is null || Application.Current is not App app ||
@@ -115,6 +114,12 @@ internal sealed partial class MainViewModel
 
     private async Task StartMirroringControlAsync(string udid, ReverseControlMode mode)
     {
+        if (!PersonalBuildPolicy.IsControlModeAllowed(mode))
+        {
+            MirroringAutoControlStatus = PersonalBuildPolicy.BluetoothInputDisabledMessage;
+            AddUiLog(MirroringAutoControlStatus);
+            return;
+        }
         if (_disposed || SetupActive || !AutomationHumanAllowed(udid) || IsDeviceControlBusy(udid) ||
             _bluetoothControlEnabled || _bluetoothControlStarting || _bluetoothControlStopping ||
             !_mirroringControlStartup.Add(udid)) return;
@@ -122,11 +127,7 @@ internal sealed partial class MainViewModel
         {
             AddDiagnosticLog(AppLog.Event("mirroring_auto_control_start",
                 ("device", AppLog.Device(udid)), ("mode", mode)));
-            if (mode == ReverseControlMode.Bluetooth)
-            {
-                await StartBluetoothControlAsync(udid);
-            }
-            else if (mode == ReverseControlMode.Usb) await StartUsbControlAsync(udid);
+            if (mode == ReverseControlMode.Usb) await StartUsbControlAsync(udid);
             else if (mode == ReverseControlMode.Wireless) await StartWirelessControlAsync(udid);
         }
         catch (OperationCanceledException) { }
@@ -134,8 +135,7 @@ internal sealed partial class MainViewModel
         {
             DiagnosticLogger.Exception("control", "mirroring_auto_control_failed", error);
             AddUiLog(LocalizationService.Format("ReverseControlErrorBodyFormat", mode, error.Message));
-            var statusMode = mode == ReverseControlMode.Bluetooth ? ControlStatusMode.Bluetooth :
-                mode == ReverseControlMode.Wireless ? ControlStatusMode.Wireless : ControlStatusMode.Usb;
+            var statusMode = mode == ReverseControlMode.Wireless ? ControlStatusMode.Wireless : ControlStatusMode.Usb;
             GetControlStatus(statusMode, udid).Failed(statusMode,
                 Devices.FirstOrDefault(device => DeviceViewModel.UdidEquals(device.Udid, udid))?.Name ?? "iPhone",
                 LocalizationService.Get("ControlOperationFailed"), error.Message);
